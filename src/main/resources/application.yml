@@ -25,6 +25,28 @@ spring:
 google:
   client-id: 957571526521-7ilkhls9o17smhaht0ml326k4gdl5utr.apps.googleusercontent.com
 
+# ---- Gemini AI (for AI Tutor) ----
+gemini:
+  api-key: ${GEMINI_API_KEY:YOUR_GEMINI_API_KEY_HERE}
+
+# ---- Ollama (local AI for Recommended Next Steps) ----
+ollama:
+  enabled: ${OLLAMA_ENABLED:true}
+  base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+  # Preferred model; falls back through the list if the primary is unavailable.
+  model: ${OLLAMA_MODEL:llama3.1:8b}
+  fallback-models: qwen2.5:7b,mistral,phi4
+  timeout-seconds: ${OLLAMA_TIMEOUT:60}
+  # How long generated recommendations are cached per (user, subject), in hours.
+  cache-hours: ${OLLAMA_CACHE_HOURS:12}
+
+# ---- Adaptive mastery / spaced repetition ----
+mastery:
+  # A topic scored at/above this % in an assessment is marked Mastered.
+  threshold: ${MASTERY_THRESHOLD:85}
+  # Spaced-repetition intervals (days) applied on each successive mastery.
+  revision-intervals-days: ${MASTERY_INTERVALS:3,7,14,30}
+
 # ---- JWT ----
 jwt:
   secret: 'PqB5UV+ounOwjUt9r049Pt3lTPBrjKkqMqPNv9YoDIAAZI4r21uIK5EqmxBC2jl7'   # dev secret — override via env (JWT_SECRET) in production
